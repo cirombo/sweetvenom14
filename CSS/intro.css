@@ -1,7 +1,8 @@
+
 /* ==========================================
    MODULE: INTRO VISUAL
    ID: UI-INTRO
-   VERSION: 1.0.0
+   VERSION: 1.1.0
    ========================================== */
 
 * {
@@ -27,12 +28,127 @@ body {
     justify-content: center;
 
     padding: 32px;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
 }
+
+/* CRT SCREEN */
+
+#crt {
+    width: 100%;
+    min-height: 100vh;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    position: relative;
+
+    animation: crt-flicker 8s infinite;
+}
+
+/* SCREEN CURVATURE / VIGNETTE */
+
+#crt::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    pointer-events: none;
+    z-index: 10;
+
+    background:
+        radial-gradient(
+            ellipse at center,
+            transparent 48%,
+            rgba(0, 0, 0, 0.25) 75%,
+            rgba(0, 0, 0, 0.9) 115%
+        );
+
+    box-shadow:
+        inset 0 0 100px rgba(0, 0, 0, 0.85),
+        inset 0 0 35px rgba(56, 214, 107, 0.06);
+}
+
+/* SCANLINES */
+
+#crt::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    pointer-events: none;
+    z-index: 11;
+
+    background: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        rgba(0, 0, 0, 0.08) 1px,
+        transparent 3px,
+        transparent 4px
+    );
+
+    opacity: 0.55;
+}
+
+/* TERMINAL CONTENT */
 
 #terminal {
     width: 100%;
     max-width: 760px;
+
+    position: relative;
+    z-index: 2;
+
+    padding: 24px;
+
+    transform: perspective(1000px) scale(0.985);
+    filter: drop-shadow(0 0 8px rgba(56, 214, 107, 0.08));
 }
+
+/* INITIAL CONNECTION BUTTON */
+
+#start-button {
+    display: block;
+    margin: 0 auto;
+
+    background: transparent;
+    border: none;
+
+    color: #38d66b;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: bold;
+    letter-spacing: 3px;
+
+    cursor: pointer;
+
+    text-shadow: 0 0 7px rgba(56, 214, 107, 0.5);
+
+    animation: start-pulse 2.5s ease-in-out infinite;
+
+    transition:
+        opacity 0.8s ease,
+        color 0.3s ease;
+}
+
+#start-button:hover {
+    color: #a0ffb8;
+    text-shadow: 0 0 14px #38d66b;
+}
+
+#start-button:focus-visible {
+    outline: 1px solid #43e879;
+    outline-offset: 8px;
+}
+
+#start-button.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* MESSAGES */
 
 #messages {
     display: flex;
@@ -47,8 +163,12 @@ body {
 
     min-height: 26px;
 
-    text-shadow: 0 0 5px rgba(56, 214, 107, 0.2);
+    text-shadow:
+        0 0 5px rgba(56, 214, 107, 0.2),
+        0 0 12px rgba(56, 214, 107, 0.08);
 }
+
+/* ENTER BUTTON */
 
 #enter-button {
     display: inline-block;
@@ -83,6 +203,18 @@ body {
     outline-offset: 7px;
 }
 
+/* ANIMATIONS */
+
+@keyframes start-pulse {
+    0%, 100% {
+        opacity: 0.45;
+    }
+
+    50% {
+        opacity: 1;
+    }
+}
+
 @keyframes green-pulse {
     0%, 100% {
         opacity: 0.65;
@@ -95,9 +227,29 @@ body {
     }
 }
 
+@keyframes crt-flicker {
+    0%, 94%, 96%, 98%, 100% {
+        opacity: 1;
+    }
+
+    95% {
+        opacity: 0.96;
+    }
+
+    97% {
+        opacity: 0.985;
+    }
+}
+
+/* MOBILE */
+
 @media (max-width: 600px) {
     #intro {
         padding: 24px;
+    }
+
+    #terminal {
+        padding: 12px;
     }
 
     .message {
@@ -106,5 +258,9 @@ body {
 
     #messages {
         gap: 17px;
+    }
+
+    #start-button {
+        font-size: 12px;
     }
 }
