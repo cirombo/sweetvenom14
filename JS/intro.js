@@ -1,7 +1,8 @@
+
 // ==========================================
 // MODULE: INTRO SEQUENCE
 // ID: SYS-INTRO
-// VERSION: 1.0.0
+// VERSION: 1.1.0
 // ==========================================
 
 const Intro = (() => {
@@ -19,6 +20,7 @@ const Intro = (() => {
     ];
 
     const output = document.getElementById("messages");
+    const startButton = document.getElementById("start-button");
     const enterButton = document.getElementById("enter-button");
 
     const wait = (ms) =>
@@ -56,6 +58,10 @@ const Intro = (() => {
 
     async function play() {
 
+        startButton.classList.add("hidden");
+
+        await wait(900);
+
         for (let i = 0; i < messages.length; i++) {
 
             await typeMessage(messages[i]);
@@ -71,10 +77,15 @@ const Intro = (() => {
     }
 
 
-    return { play };
+    function initialize() {
+        startButton.addEventListener("click", play, { once: true });
+    }
+
+
+    return { initialize };
 
 })();
 
 
-// Start introduction
-Intro.play();
+// Initialize introduction
+Intro.initialize();
