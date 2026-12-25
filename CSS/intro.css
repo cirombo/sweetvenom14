@@ -1,0 +1,110 @@
+/* ==========================================
+   MODULE: INTRO VISUAL
+   ID: UI-INTRO
+   VERSION: 1.0.0
+   ========================================== */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: #000;
+    color: #38d66b;
+    font-family: "Courier New", monospace;
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+#intro {
+    width: 100%;
+    min-height: 100vh;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 32px;
+}
+
+#terminal {
+    width: 100%;
+    max-width: 760px;
+}
+
+#messages {
+    display: flex;
+    flex-direction: column;
+    gap: 19px;
+}
+
+.message {
+    color: #42d977;
+    font-size: 16px;
+    line-height: 1.6;
+
+    min-height: 26px;
+
+    text-shadow: 0 0 5px rgba(56, 214, 107, 0.2);
+}
+
+#enter-button {
+    display: inline-block;
+    margin-top: 42px;
+
+    color: #43e879;
+    font-size: 17px;
+    font-weight: bold;
+
+    text-decoration: none;
+    letter-spacing: 2px;
+
+    opacity: 0;
+    visibility: hidden;
+
+    transition: opacity 1.2s ease;
+}
+
+#enter-button.visible {
+    opacity: 1;
+    visibility: visible;
+    animation: green-pulse 2.4s ease-in-out infinite;
+}
+
+#enter-button:hover {
+    color: #a0ffb8;
+    text-shadow: 0 0 12px #38d66b;
+}
+
+#enter-button:focus-visible {
+    outline: 1px solid #43e879;
+    outline-offset: 7px;
+}
+
+@keyframes green-pulse {
+    0%, 100% {
+        opacity: 0.65;
+        text-shadow: 0 0 3px rgba(56, 214, 107, 0.2);
+    }
+
+    50% {
+        opacity: 1;
+        text-shadow: 0 0 10px rgba(56, 214, 107, 0.55);
+    }
+}
+
+@media (max-width: 600px) {
+    #intro {
+        padding: 24px;
+    }
+
+    .message {
+        font-size: 14px;
+    }
+
+    #messages {
+        gap: 17px;
+    }
+}
