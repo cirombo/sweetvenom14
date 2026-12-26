@@ -56,11 +56,13 @@ const Intro = (() => {
     }
 
 
-    async function play() {
+ async function play() {
 
-        startButton.classList.add("hidden");
+    AudioSystem.playIntro();
 
-        await wait(900);
+    startButton.classList.add("hidden");
+
+    await wait(900);
 
         for (let i = 0; i < messages.length; i++) {
 
