@@ -1,0 +1,13 @@
+/* ==========================================
+   MODULE: GLOBAL LAYER VISIBILITY
+   ID: SYS-LAYERS
+   VERSION: 1.0.0
+   ========================================== */
+
+[data-layer] {
+    display: none;
+}
+
+[data-layer].active {
+    display: block;
+}
