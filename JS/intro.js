@@ -55,8 +55,7 @@ const Intro = (() => {
         }
     }
 
-
- async function play() {
+async function play() {
 
     AudioSystem.playIntro();
 
