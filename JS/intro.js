@@ -41,6 +41,8 @@ const Intro = (() => {
 
             line.textContent += text[i];
 
+            AudioSystem.playKey();
+
             let delay = random(45, 85);
 
             if (text[i] === "," || text[i] === ";") {
@@ -56,6 +58,8 @@ const Intro = (() => {
     }
 
 async function play() {
+    
+    AudioSystem.initializeKeyboard();
 
     AudioSystem.playIntro();
 
